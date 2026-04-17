@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Extractor — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #1a1a2e;
+      background: #f8f9fc;
+      padding: 24px;
+      max-width: 520px;
+    }
+    h1 { font-size: 18px; font-weight: 600; margin-bottom: 24px; }
+    .section {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #6b7280; margin-bottom: 14px;
+    }
+    label {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 14px; cursor: pointer;
+    }
+    label:last-child { margin-bottom: 0; }
+    label span { line-height: 1.5; }
+    .label-description { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+    input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      width: 16px; height: 16px; margin-top: 2px;
+      border: 1.5px solid #d1d5db; border-radius: 4px;
+      background: #fff; flex-shrink: 0; cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    input[type="checkbox"]:checked {
+      background-color: #111827; border-color: #111827;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10' fill='none'%3E%3Cpath d='M1.5 5L4.5 8L10.5 2' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: center; background-size: 10px 8px;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label { display: block; font-size: 12px; font-weight: 500; color: #374151; margin-bottom: 6px; }
+    input[type="password"], select {
+      width: 100%; padding: 8px 12px;
+      border: 1px solid #d1d5db; border-radius: 7px;
+      font-size: 13px; color: #1a1a2e; background: #fff;
+      outline: none; transition: border-color 0.15s;
+    }
+    select {
+      appearance: none; -webkit-appearance: none; padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; background-size: 16px 16px;
+    }
+    input[type="password"]:focus, select:focus {
+      border-color: #F97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+    }
+    .api-key-row { display: flex; gap: 8px; }
+    .api-key-row input { flex: 1; }
+    .btn-test {
+      padding: 8px 14px; background: #f3f4f6; border: 1px solid #d1d5db;
+      border-radius: 7px; font-size: 12px; font-weight: 500; color: #374151;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    }
+    .btn-test:hover { background: #e9eaec; }
+    .security-note { font-size: 12px; color: #6b7280; margin-top: 8px; line-height: 1.5; }
+    .api-status { font-size: 12px; margin-top: 6px; min-height: 16px; }
+    .api-status--ok    { color: #EA580C; }
+    .api-status--error { color: #dc2626; }
+    .btn-save {
+      display: block; width: 100%; padding: 10px;
+      background: #F97316; color: #fff; border: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; margin-top: 8px; transition: background 0.15s;
+    }
+    .btn-save:hover { background: #EA580C; }
+    .saved-banner { text-align: center; font-size: 13px; color: #EA580C; margin-top: 10px; min-height: 20px; }
+    .field-note { font-size: 12px; color: #6b7280; margin-top: 5px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+
+  <div class="section">
+    <div class="section-title">Claude API (Optional)</div>
+    <div class="field">
+      <label class="field-label" for="api-key">API Key</label>
+      <div class="api-key-row">
+        <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" />
+        <button class="btn-test" id="btn-test-key">Test</button>
+      </div>
+      <div class="api-status" id="api-status"></div>
+      <p class="security-note">Stored locally only. Sent exclusively to api.anthropic.com when enriching colors and typography.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Export Preferences</div>
+    <div class="field">
+      <label class="field-label" for="default-format">Default format</label>
+      <select id="default-format">
+        <option value="json">JSON (Design Tokens)</option>
+        <option value="css">CSS Custom Properties</option>
+        <option value="tailwind">Tailwind Config</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" for="min-spacing">Only show spacing values used this many times or more</label>
+      <select id="min-spacing">
+        <option value="2">2+ uses</option>
+        <option value="3" selected>3+ uses (recommended)</option>
+        <option value="5">5+ uses</option>
+        <option value="10">10+ uses</option>
+      </select>
+      <p class="field-note">Filters out one-off values that likely aren't part of the design system.</p>
+    </div>
+    <label>
+      <input type="checkbox" id="include-breakpoints" checked />
+      <span>Include breakpoints<span class="label-description">Export detected CSS media query breakpoints</span></span>
+    </label>
+  </div>
+
+  <button class="btn-save" id="btn-save">Save Settings</button>
+  <div class="saved-banner" id="saved-banner"></div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

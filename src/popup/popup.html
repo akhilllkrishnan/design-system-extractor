@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Extractor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-title">
+      <span class="header-icon" role="img" aria-label="Design System Extractor"></span>
+      <span>Design System</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <button class="btn-icon btn-icon--enrich" id="btn-enrich" title="Enrich with Claude" aria-label="Enrich with Claude" hidden>
+        <!-- Anthropic / Claude logomark -->
+        <svg class="btn-enrich-logo" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 3h-3L5 21h3l1.6-4.5h5.8L17 21h3L13.5 3zm-1.5 5 2 5.6H9.9L12 8z"/>
+        </svg>
+        <svg class="btn-enrich-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25" stroke-width="2.5"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="btn-settings" title="Settings" aria-label="Open settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page badge -->
+  <div class="page-badge">
+    <span class="badge-dot" id="badge-dot"></span>
+    <span class="badge-url" id="badge-url">Loading...</span>
+    <span class="badge-status" id="badge-status"></span>
+  </div>
+
+  <!-- Scan button -->
+  <div class="scan-section">
+    <button class="btn-primary" id="btn-scan">
+      <span class="btn-scan-inner">
+        <svg class="scan-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="2.5"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span id="btn-scan-text">Scan This Page</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Error -->
+  <div class="error-banner" id="error-banner" hidden>
+    <span id="error-text"></span>
+  </div>
+
+  <!-- Info / neutral banner (e.g. already-scanned notice) -->
+  <div class="info-banner" id="info-banner" hidden>
+    <span id="info-text"></span>
+  </div>
+
+  <!-- Results -->
+  <div class="results-section" id="results-section" hidden>
+
+    <!-- Meta row -->
+    <div class="results-meta">
+      <span id="meta-pages">0 pages</span>
+      <span class="meta-dot">·</span>
+      <span id="meta-tokens">0 tokens</span>
+      <button class="btn-link" id="btn-clear">Clear</button>
+    </div>
+
+    <!-- Mode nav -->
+    <div class="mode-nav" id="mode-nav">
+      <button class="mode-btn mode-btn--active" data-mode="tokens" id="mode-tokens">Tokens</button>
+      <button class="mode-btn" data-mode="accessibility" id="mode-accessibility">Accessibility</button>
+      <button class="mode-btn" data-mode="skill" id="mode-skill">Skill Creator</button>
+    </div>
+
+    <!-- Tokens Panel -->
+    <div id="panel-tokens">
+
+      <!-- Tab bar -->
+      <div class="tab-bar" id="tab-bar">
+        <button class="tab-btn tab-btn--active" data-tab="colors">
+          Colors<span class="tab-count" id="tab-count-colors"></span>
+        </button>
+        <button class="tab-btn" data-tab="type">
+          Type<span class="tab-count" id="tab-count-type"></span>
+        </button>
+        <button class="tab-btn" data-tab="spacing">
+          Spacing<span class="tab-count" id="tab-count-spacing"></span>
+        </button>
+        <button class="tab-btn" data-tab="effects">
+          Effects<span class="tab-count" id="tab-count-effects"></span>
+        </button>
+      </div>
+
+      <!-- Tab: Colors -->
+      <div class="tab-panel" id="panel-colors">
+        <div class="color-grid" id="color-grid"></div>
+      </div>
+
+      <!-- Tab: Type -->
+      <div class="tab-panel" id="panel-type" hidden>
+        <div class="type-list" id="type-list"></div>
+      </div>
+
+      <!-- Tab: Spacing -->
+      <div class="tab-panel" id="panel-spacing" hidden>
+        <div class="spacing-list" id="spacing-list"></div>
+      </div>
+
+      <!-- Tab: Effects -->
+      <div class="tab-panel" id="panel-effects" hidden>
+        <div class="effects-panel" id="effects-panel"></div>
+      </div>
+
+    </div>
+
+    <!-- Accessibility Panel -->
+    <div id="panel-accessibility" hidden>
+      <div class="a11y-score" id="a11y-score" hidden></div>
+      <div class="a11y-issues" id="a11y-issues"></div>
+    </div>
+
+    <!-- Skill Creator Panel -->
+    <div id="panel-skill" hidden>
+      <div class="skill-empty" id="skill-empty" hidden>
+        <p>Scan a page first to extract tokens.</p>
+      </div>
+      <div class="skill-locked" id="skill-locked" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p>Add your Claude API key to use Skill Creator.</p>
+        <div class="skill-key-form">
+          <input type="password" id="skill-api-key-input" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+          <button class="btn-primary skill-key-save" id="btn-save-key">Save</button>
+        </div>
+        <p class="skill-key-hint">Stored locally. Only sent to api.anthropic.com. <a href="#" id="link-open-settings">Open Settings</a></p>
+        <div class="skill-key-status" id="skill-key-status"></div>
+      </div>
+      <div class="skill-ready" id="skill-ready" hidden>
+        <p class="skill-description">Analyzes your extracted tokens and generates a design skill file you can add to any Claude project.</p>
+        <button class="btn-primary" id="btn-create-skill">
+          <span id="btn-create-skill-text">✦ Create Design Skill</span>
+        </button>
+      </div>
+      <div class="skill-preview" id="skill-preview" hidden>
+        <div class="skill-preview-content" id="skill-preview-content"></div>
+        <div class="skill-preview-actions">
+          <button class="btn-secondary" id="btn-regenerate-skill" title="Generate a new version">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+            Regenerate
+          </button>
+          <button class="btn-download" id="btn-download-skill">Download skill.md</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Skeleton loading state (shown while scanning) -->
+  <div class="skeleton-state" id="skeleton-state" hidden>
+    <div class="sk-row"><div class="sk sk-swatch"></div><div class="sk-lines"><div class="sk sk-line-lg"></div><div class="sk sk-line-sm"></div></div></div>
+    <div class="sk-row"><div class="sk sk-swatch"></div><div class="sk-lines"><div class="sk sk-line-lg" style="width:64px"></div><div class="sk sk-line-sm" style="width:44px"></div></div></div>
+    <div class="sk-row"><div class="sk sk-swatch"></div><div class="sk-lines"><div class="sk sk-line-lg" style="width:92px"></div><div class="sk sk-line-sm"></div></div></div>
+    <div class="sk-row"><div class="sk sk-swatch"></div><div class="sk-lines"><div class="sk sk-line-lg" style="width:70px"></div><div class="sk sk-line-sm" style="width:36px"></div></div></div>
+    <div class="sk-row"><div class="sk sk-swatch"></div><div class="sk-lines"><div class="sk sk-line-lg"></div><div class="sk sk-line-sm" style="width:58px"></div></div></div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="empty-state">
+    <p>Scan a page to extract its complete design system.</p>
+  </div>
+
+  <!-- Export -->
+  <div class="export-section" id="export-section" hidden>
+    <div class="format-toggle">
+      <label class="format-label">
+        <input type="radio" name="format" value="json" id="fmt-json" checked />
+        <span>Design Tokens</span>
+      </label>
+      <label class="format-label">
+        <input type="radio" name="format" value="css" id="fmt-css" />
+        <span>CSS Variables</span>
+      </label>
+      <label class="format-label">
+        <input type="radio" name="format" value="tailwind" id="fmt-tailwind" />
+        <span>Tailwind Config</span>
+      </label>
+    </div>
+    <button class="btn-download" id="btn-download">
+      Download Token File
+    </button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

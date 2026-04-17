@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Screenshot 3 — Skill Creator (1280×800)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 1280px; height: 800px; overflow: hidden; font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; }
+    .bg { width: 1280px; height: 800px; background: #0f0f0f; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 80px; }
+    .bg::before { content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+      background-size: 60px 60px; }
+    .glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(249,115,22,0.10) 0%, transparent 65%); }
+
+    .left { position: relative; z-index: 1; max-width: 480px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.25); border-radius: 20px; font-size: 12px; font-weight: 500; color: #FB923C; margin-bottom: 20px; }
+    .headline { font-size: 52px; font-weight: 800; color: #fff; line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 16px; }
+    .headline span { color: #F97316; }
+    .sub { font-size: 16px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 28px; }
+    .features { display: flex; flex-direction: column; gap: 10px; }
+    .feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.6); }
+    .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: #F97316; flex-shrink: 0; }
+
+    .popup-wrap { position: relative; z-index: 1; }
+    .popup { width: 320px; background: #f8f9fc; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 80px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4); }
+
+    .p-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 10px; background: #fff; border-bottom: 1px solid #e9eaec; }
+    .p-header-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #1a1a2e; }
+    .p-logo { width: 26px; height: 26px; border-radius: 7px; background-image: url('../logo.png'); background-size: 120%; background-position: center; }
+    .p-icons { display: flex; align-items: center; gap: 4px; }
+    .p-icon-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #F97316; }
+    .p-icon-btn.muted { color: #6b7280; }
+
+    .p-badge { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e9eaec; font-size: 12px; color: #374151; }
+    .p-dot { width: 7px; height: 7px; border-radius: 50%; background: #EA580C; }
+    .p-status { font-size: 11px; font-weight: 500; color: #EA580C; margin-left: auto; }
+
+    .p-scan { padding: 10px 14px; background: #fff; border-bottom: 1px solid #e9eaec; }
+    .p-btn { display: block; width: 100%; padding: 9px 14px; background: #F97316; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; }
+
+    .p-meta { display: flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 12px; color: #6b7280; background: #fff; border-bottom: 1px solid #f3f4f6; }
+    .p-meta-dot { color: #d1d5db; }
+    .p-clear { margin-left: auto; font-size: 11px; color: #9ca3af; text-decoration: underline; }
+
+    .p-mode-nav { display: flex; gap: 4px; padding: 7px 10px; background: #f8f9fc; border-bottom: 1px solid #e9eaec; }
+    .p-mode { flex: 1; text-align: center; padding: 5px 6px; font-size: 11px; font-weight: 500; color: #6b7280; border: 1.5px solid transparent; border-radius: 8px; }
+    .p-mode.active { background: #fff; color: #EA580C; border-color: #fed7aa; font-weight: 600; box-shadow: 0 1px 3px rgba(249,115,22,0.12); }
+
+    .skill-panel { padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+
+    .skill-content {
+      background: #f9fafb; border: 1px solid #e9eaec; border-radius: 8px;
+      padding: 12px 14px; font-size: 10.5px; color: #374151;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      line-height: 1.65; white-space: pre-wrap; max-height: 360px; overflow: hidden;
+    }
+    .md-h1 { color: #1a1a2e; font-weight: 700; font-size: 12px; }
+    .md-h2 { color: #EA580C; font-weight: 700; font-size: 11px; }
+    .md-em { color: #6b7280; font-style: italic; }
+
+    .skill-actions { display: flex; gap: 8px; }
+    .btn-secondary { padding: 9px 12px; background: #fff; border: 1.5px solid #e5e7eb; border-radius: 8px; color: #374151; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-download { flex: 1; padding: 9px 14px; background: #1a1a2e; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="bg">
+  <div class="glow"></div>
+
+  <div class="left">
+    <div class="eyebrow">✨ Skill Creator Mode</div>
+    <div class="headline">Turn any site<br>into a <span>Claude</span><br>design skill.</div>
+    <div class="sub">Generate a ready-to-import <code style="color:#FB923C;background:rgba(249,115,22,0.1);padding:2px 6px;border-radius:4px;font-size:14px">.md</code> skill file that teaches Claude your site's visual language — colors, typography, spacing, and concrete implementation rules.</div>
+    <div class="features">
+      <div class="feature"><span class="feature-dot"></span>Drop the <code style="color:#FB923C;font-size:13px">.md</code> into any Claude Project as knowledge</div>
+      <div class="feature"><span class="feature-dot"></span>Claude builds new pages matching the source quality</div>
+      <div class="feature"><span class="feature-dot"></span>12–15 prescriptive rules with actual token values</div>
+      <div class="feature"><span class="feature-dot"></span>Powered by Claude Sonnet 4.5 — your API key, your call</div>
+    </div>
+  </div>
+
+  <div class="popup-wrap">
+    <div class="popup">
+      <div class="p-header">
+        <div class="p-header-left">
+          <div class="p-logo"></div>
+          <span>Design System</span>
+        </div>
+        <div class="p-icons">
+          <div class="p-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h-3L5 21h3l1.6-4.5h5.8L17 21h3L13.5 3zm-1.5 5 2 5.6H9.9L12 8z"/></svg>
+          </div>
+          <div class="p-icon-btn muted">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M9 12a3 3 0 106 0 3 3 0 00-6 0"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-badge">
+        <div class="p-dot"></div>
+        <span>stripe.com</span>
+        <span class="p-status">Scanned</span>
+      </div>
+
+      <div class="p-scan"><div class="p-btn">Scan Again</div></div>
+
+      <div class="p-meta">
+        <span>2 pages</span>
+        <span class="p-meta-dot">·</span>
+        <span>47 tokens</span>
+        <span class="p-clear">Clear</span>
+      </div>
+
+      <div class="p-mode-nav">
+        <div class="p-mode">Tokens</div>
+        <div class="p-mode">Accessibility</div>
+        <div class="p-mode active">Skill Creator</div>
+      </div>
+
+      <div class="skill-panel">
+        <div class="skill-content"><span class="md-h1"># Design Skill: stripe.com</span>
+
+<span class="md-h2">## 1. Design Language Overview</span>
+Clean, confident, and technical. Typography
+does the heavy lifting; colors are purposeful
+not decorative. Generous whitespace signals
+trust and clarity.
+
+<span class="md-h2">## 2. Color System</span>
+<span class="md-em">• Primary: #635BFF — brand, CTAs, links</span>
+<span class="md-em">• Accent:  #00D924 — success, signals</span>
+<span class="md-em">• Text:    #0A2540 on #FFFFFF surface</span>
+<span class="md-em">• Error:   #DF1B41 — destructive only</span>
+
+<span class="md-h2">## 3. Typography System</span>
+<span class="md-em">• Display: Sohne 56px/60px, weight 700</span>
+<span class="md-em">• H1–H3:   Sohne 36→22px, weight 600</span>
+<span class="md-em">• Body:    Sohne 16px/24px, weight 400</span>
+
+<span class="md-h2">## 7. Implementation Rules for Claude</span>
+<span class="md-em">1. Use 8px spacing grid (8/16/24/32/48/64…</span></div>
+
+        <div class="skill-actions">
+          <div class="btn-secondary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+            Regenerate
+          </div>
+          <div class="btn-download">Download skill.md</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

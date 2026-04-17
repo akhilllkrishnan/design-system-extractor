@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Screenshot 1 — Tokens (1280×800)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 1280px; height: 800px; overflow: hidden; font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; }
+    .bg {
+      width: 1280px; height: 800px; background: #0f0f0f;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 80px;
+    }
+    .bg::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .glow {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .left { position: relative; z-index: 1; max-width: 460px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px;
+      background: rgba(249,115,22,0.12);
+      border: 1px solid rgba(249,115,22,0.25);
+      border-radius: 20px;
+      font-size: 12px; font-weight: 500; color: #FB923C;
+      margin-bottom: 20px;
+    }
+    .headline {
+      font-size: 52px; font-weight: 800; color: #fff;
+      line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 16px;
+    }
+    .headline span { color: #F97316; }
+    .sub { font-size: 16px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 28px; }
+    .features { display: flex; flex-direction: column; gap: 10px; }
+    .feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.6); }
+    .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: #F97316; flex-shrink: 0; }
+
+    /* Popup */
+    .popup-wrap { position: relative; z-index: 1; }
+    .popup {
+      width: 320px; background: #f8f9fc; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 24px 80px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .p-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px 10px; background: #fff; border-bottom: 1px solid #e9eaec;
+    }
+    .p-header-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #1a1a2e; }
+    .p-logo { width: 26px; height: 26px; border-radius: 7px; background-image: url('../logo.png'); background-size: 120%; background-position: center; }
+    .p-icons { display: flex; align-items: center; gap: 4px; }
+    .p-icon-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 6px; color: #F97316; }
+    .p-icon-btn.muted { color: #6b7280; }
+
+    .p-badge { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: #fff; border-bottom: 1px solid #e9eaec; font-size: 12px; color: #374151; }
+    .p-dot { width: 7px; height: 7px; border-radius: 50%; background: #EA580C; }
+    .p-status { font-size: 11px; font-weight: 500; color: #EA580C; margin-left: auto; }
+
+    .p-scan { padding: 10px 14px; background: #fff; border-bottom: 1px solid #e9eaec; }
+    .p-btn { display: block; width: 100%; padding: 9px 14px; background: #F97316; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; }
+
+    .p-meta { display: flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 12px; color: #6b7280; background: #fff; border-bottom: 1px solid #f3f4f6; }
+    .p-meta-dot { color: #d1d5db; }
+    .p-clear { margin-left: auto; font-size: 11px; color: #9ca3af; text-decoration: underline; }
+
+    /* Mode nav (pill segmented) */
+    .p-mode-nav { display: flex; gap: 4px; padding: 7px 10px; background: #f8f9fc; border-bottom: 1px solid #e9eaec; }
+    .p-mode { flex: 1; text-align: center; padding: 5px 6px; font-size: 11px; font-weight: 500; color: #6b7280; border: 1.5px solid transparent; border-radius: 8px; }
+    .p-mode.active { background: #fff; color: #EA580C; border-color: #fed7aa; font-weight: 600; }
+
+    /* Sub-tabs (underline) */
+    .p-tab-bar { display: flex; border-bottom: 1px solid #e9eaec; background: #fff; }
+    .p-tab { flex: 1; text-align: center; padding: 8px 4px; font-size: 11px; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .p-tab.active { color: #EA580C; border-bottom-color: #F97316; font-weight: 600; }
+    .p-tab-count { background: #f3f4f6; color: #6b7280; font-size: 9px; font-weight: 600; padding: 0 5px; border-radius: 10px; min-width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+    .p-tab.active .p-tab-count { background: #fff7ed; color: #EA580C; }
+
+    /* Color group */
+    .p-group-summary { display: flex; align-items: center; gap: 6px; padding: 5px 14px; background: #f9fafb; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+    .p-group-count { background: #e5e7eb; color: #6b7280; font-size: 10px; padding: 1px 6px; border-radius: 10px; }
+
+    .p-color-row { display: flex; align-items: center; gap: 10px; padding: 7px 14px; border-bottom: 1px solid #f3f4f6; background: #fff; }
+    .p-swatch { width: 32px; height: 32px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+    .p-color-info { flex: 1; min-width: 0; }
+    .p-color-top { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+    .p-hex { font-size: 11px; font-weight: 600; color: #1a1a2e; font-variant-numeric: tabular-nums; }
+    .p-role { display: inline-flex; padding: 1px 6px; border-radius: 4px; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .p-role.primary { background: #dbeafe; color: #1d4ed8; }
+    .p-role.accent { background: #fce7f3; color: #9d174d; }
+    .p-role.success { background: #dcfce7; color: #15803d; }
+    .p-name { font-size: 11px; color: #EA580C; font-style: italic; }
+    .p-meta-sub { font-size: 10px; color: #9ca3af; }
+
+    .p-export { padding: 12px 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .p-fmt { display: flex; gap: 6px; }
+    .fmt-opt { flex: 1; padding: 6px 8px; border: 1.5px solid #e5e7eb; border-radius: 8px; font-size: 11px; font-weight: 500; color: #6b7280; text-align: center; }
+    .fmt-opt.active { border-color: #F97316; color: #EA580C; background: #fff7ed; }
+    .p-download { padding: 9px 14px; background: #1a1a2e; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="bg">
+  <div class="glow"></div>
+
+  <div class="left">
+    <div class="eyebrow">✦ Chrome Extension — Tokens Mode</div>
+    <div class="headline">Your site's<br>full design<br><span>system</span>, extracted.</div>
+    <div class="sub">Scan any page and export colors, typography, spacing, radii, and shadows as Design Tokens, CSS variables, or Tailwind config — in one click.</div>
+    <div class="features">
+      <div class="feature"><span class="feature-dot"></span>Colors grouped by role: Brand, Semantic, Text, Surface</div>
+      <div class="feature"><span class="feature-dot"></span>Typography detection with h1–h6, body, caption roles</div>
+      <div class="feature"><span class="feature-dot"></span>Spacing scale inference (4px grid aware)</div>
+      <div class="feature"><span class="feature-dot"></span>AI enrichment via Claude — semantic naming on demand</div>
+    </div>
+  </div>
+
+  <div class="popup-wrap">
+    <div class="popup">
+      <div class="p-header">
+        <div class="p-header-left">
+          <div class="p-logo"></div>
+          <span>Design System</span>
+        </div>
+        <div class="p-icons">
+          <div class="p-icon-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h-3L5 21h3l1.6-4.5h5.8L17 21h3L13.5 3zm-1.5 5 2 5.6H9.9L12 8z"/></svg>
+          </div>
+          <div class="p-icon-btn muted">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M9 12a3 3 0 106 0 3 3 0 00-6 0"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-badge">
+        <div class="p-dot"></div>
+        <span>stripe.com</span>
+        <span class="p-status">Scanned</span>
+      </div>
+
+      <div class="p-scan">
+        <div class="p-btn">Scan Again</div>
+      </div>
+
+      <div class="p-meta">
+        <span>2 pages</span>
+        <span class="p-meta-dot">·</span>
+        <span>47 tokens</span>
+        <span class="p-clear">Clear</span>
+      </div>
+
+      <div class="p-mode-nav">
+        <div class="p-mode active">Tokens</div>
+        <div class="p-mode">Accessibility</div>
+        <div class="p-mode">Skill Creator</div>
+      </div>
+
+      <div class="p-tab-bar">
+        <div class="p-tab active">Colors<span class="p-tab-count">14</span></div>
+        <div class="p-tab">Type<span class="p-tab-count">8</span></div>
+        <div class="p-tab">Spacing<span class="p-tab-count">6</span></div>
+        <div class="p-tab">Effects<span class="p-tab-count">5</span></div>
+      </div>
+
+      <div class="p-group-summary">
+        <span>Brand</span>
+        <span class="p-group-count">3</span>
+      </div>
+      <div class="p-color-row">
+        <div class="p-swatch" style="background:#635BFF"></div>
+        <div class="p-color-info">
+          <div class="p-color-top">
+            <span class="p-hex">#635BFF</span>
+            <span class="p-role primary">primary</span>
+            <span class="p-name">brand-purple</span>
+          </div>
+          <div class="p-meta-sub">--color-primary</div>
+        </div>
+      </div>
+      <div class="p-color-row">
+        <div class="p-swatch" style="background:#00D924"></div>
+        <div class="p-color-info">
+          <div class="p-color-top">
+            <span class="p-hex">#00D924</span>
+            <span class="p-role success">accent</span>
+            <span class="p-name">signal-green</span>
+          </div>
+          <div class="p-meta-sub">--color-accent</div>
+        </div>
+      </div>
+
+      <div class="p-group-summary">
+        <span>Semantic</span>
+        <span class="p-group-count">4</span>
+      </div>
+      <div class="p-color-row">
+        <div class="p-swatch" style="background:#DF1B41"></div>
+        <div class="p-color-info">
+          <div class="p-color-top">
+            <span class="p-hex">#DF1B41</span>
+            <span class="p-role accent">error</span>
+            <span class="p-name">danger-red</span>
+          </div>
+          <div class="p-meta-sub">--color-error</div>
+        </div>
+      </div>
+
+      <div class="p-export">
+        <div class="p-fmt">
+          <div class="fmt-opt">Design Tokens</div>
+          <div class="fmt-opt">CSS Variables</div>
+          <div class="fmt-opt active">Tailwind Config</div>
+        </div>
+        <div class="p-download">Download Token File</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
